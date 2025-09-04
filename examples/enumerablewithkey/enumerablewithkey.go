@@ -7,7 +7,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/emirpasic/gods/v2/maps/treemap"
+	"github.com/zchrykng/gods/maps/treemap"
 )
 
 func printMap(txt string, m *treemap.Map[string, int]) {

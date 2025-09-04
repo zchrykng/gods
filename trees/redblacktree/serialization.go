@@ -7,7 +7,7 @@ package redblacktree
 import (
 	"encoding/json"
 
-	"github.com/emirpasic/gods/v2/containers"
+	"github.com/zchrykng/gods/containers"
 )
 
 // Assert Serialization implementation

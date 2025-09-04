@@ -20,9 +20,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/queues"
-	"github.com/emirpasic/gods/v2/trees/binaryheap"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/queues"
+	"github.com/zchrykng/gods/trees/binaryheap"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert Queue implementation

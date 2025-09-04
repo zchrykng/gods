@@ -14,8 +14,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/lists"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/lists"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert List implementation

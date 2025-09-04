@@ -7,7 +7,7 @@ package main
 import (
 	"fmt"
 
-	"github.com/emirpasic/gods/v2/sets/treeset"
+	"github.com/zchrykng/gods/sets/treeset"
 )
 
 // User model (id and name)

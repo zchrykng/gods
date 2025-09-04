@@ -5,8 +5,8 @@
 package priorityqueue
 
 import (
-	"github.com/emirpasic/gods/v2/containers"
-	"github.com/emirpasic/gods/v2/trees/binaryheap"
+	"github.com/zchrykng/gods/containers"
+	"github.com/zchrykng/gods/trees/binaryheap"
 )
 
 // Assert Iterator implementation

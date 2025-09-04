@@ -4,7 +4,7 @@
 
 package btree
 
-import "github.com/emirpasic/gods/v2/containers"
+import "github.com/zchrykng/gods/containers"
 
 // Assert Iterator implementation
 var _ containers.ReverseIteratorWithKey[string, int] = (*Iterator[string, int])(nil)
@@ -49,7 +49,7 @@ func (iterator *Iterator[K, V]) Next() bool {
 	}
 	{
 		// Find current entry position in current node
-		e, _ := iterator.tree.search(iterator.node, iterator.entry.Key)
+		e, _ := iterator.tree.Search(iterator.node, iterator.entry.Key)
 		// Try to go down to the child right of the current entry
 		if e+1 < len(iterator.node.Children) {
 			iterator.node = iterator.node.Children[e+1]
@@ -71,7 +71,7 @@ func (iterator *Iterator[K, V]) Next() bool {
 	for iterator.node.Parent != nil {
 		iterator.node = iterator.node.Parent
 		// Find next entry position in current node (note: search returns the first equal or bigger than entry)
-		e, _ := iterator.tree.search(iterator.node, iterator.entry.Key)
+		e, _ := iterator.tree.Search(iterator.node, iterator.entry.Key)
 		// Check that there is a next entry position in current node
 		if e < len(iterator.node.Entries) {
 			iterator.entry = iterator.node.Entries[e]
@@ -108,7 +108,7 @@ func (iterator *Iterator[K, V]) Prev() bool {
 	}
 	{
 		// Find current entry position in current node
-		e, _ := iterator.tree.search(iterator.node, iterator.entry.Key)
+		e, _ := iterator.tree.Search(iterator.node, iterator.entry.Key)
 		// Try to go down to the child left of the current entry
 		if e < len(iterator.node.Children) {
 			iterator.node = iterator.node.Children[e]
@@ -130,7 +130,7 @@ func (iterator *Iterator[K, V]) Prev() bool {
 	for iterator.node.Parent != nil {
 		iterator.node = iterator.node.Parent
 		// Find previous entry position in current node (note: search returns the first equal or bigger than entry)
-		e, _ := iterator.tree.search(iterator.node, iterator.entry.Key)
+		e, _ := iterator.tree.Search(iterator.node, iterator.entry.Key)
 		// Check that there is a previous entry position in current node
 		if e-1 >= 0 {
 			iterator.entry = iterator.node.Entries[e-1]

@@ -15,8 +15,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/lists/doublylinkedlist"
-	"github.com/emirpasic/gods/v2/maps"
+	"github.com/zchrykng/gods/lists/doublylinkedlist"
+	"github.com/zchrykng/gods/maps"
 )
 
 // Assert Map implementation

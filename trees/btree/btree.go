@@ -22,8 +22,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/trees"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/trees"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert Tree implementation
@@ -84,7 +84,7 @@ func (tree *Tree[K, V]) Put(key K, value V) {
 // Second return parameter is true if key was found, otherwise false.
 // Key should adhere to the comparator's type assertion, otherwise method panics.
 func (tree *Tree[K, V]) Get(key K) (value V, found bool) {
-	node, index, found := tree.searchRecursively(tree.Root, key)
+	node, index, found := tree.SearchRecursively(tree.Root, key)
 	if found {
 		return node.Entries[index].Value, true
 	}
@@ -94,14 +94,14 @@ func (tree *Tree[K, V]) Get(key K) (value V, found bool) {
 // GetNode searches the node in the tree by key and returns its node or nil if key is not found in tree.
 // Key should adhere to the comparator's type assertion, otherwise method panics.
 func (tree *Tree[K, V]) GetNode(key K) *Node[K, V] {
-	node, _, _ := tree.searchRecursively(tree.Root, key)
+	node, _, _ := tree.SearchRecursively(tree.Root, key)
 	return node
 }
 
 // Remove remove the node from the tree by key.
 // Key should adhere to the comparator's type assertion, otherwise method panics.
 func (tree *Tree[K, V]) Remove(key K) {
-	node, index, found := tree.searchRecursively(tree.Root, key)
+	node, index, found := tree.SearchRecursively(tree.Root, key)
 	if found {
 		tree.delete(node, index)
 		tree.size--
@@ -273,8 +273,8 @@ func (tree *Tree[K, V]) middle() int {
 	return (tree.m - 1) / 2 // "-1" to favor right nodes to have more keys when splitting
 }
 
-// search searches only within the single node among its entries
-func (tree *Tree[K, V]) search(node *Node[K, V], key K) (index int, found bool) {
+// Search searches only within the single node among its entries
+func (tree *Tree[K, V]) Search(node *Node[K, V], key K) (index int, found bool) {
 	low, high := 0, len(node.Entries)-1
 	var mid int
 	for low <= high {
@@ -292,14 +292,14 @@ func (tree *Tree[K, V]) search(node *Node[K, V], key K) (index int, found bool) 
 	return low, false
 }
 
-// searchRecursively searches recursively down the tree starting at the startNode
-func (tree *Tree[K, V]) searchRecursively(startNode *Node[K, V], key K) (node *Node[K, V], index int, found bool) {
+// SearchRecursively searches recursively down the tree starting at the startNode
+func (tree *Tree[K, V]) SearchRecursively(startNode *Node[K, V], key K) (node *Node[K, V], index int, found bool) {
 	if tree.Empty() {
 		return nil, -1, false
 	}
 	node = startNode
 	for {
-		index, found = tree.search(node, key)
+		index, found = tree.Search(node, key)
 		if found {
 			return node, index, true
 		}
@@ -318,7 +318,7 @@ func (tree *Tree[K, V]) insert(node *Node[K, V], entry *Entry[K, V]) (inserted b
 }
 
 func (tree *Tree[K, V]) insertIntoLeaf(node *Node[K, V], entry *Entry[K, V]) (inserted bool) {
-	insertPosition, found := tree.search(node, entry.Key)
+	insertPosition, found := tree.Search(node, entry.Key)
 	if found {
 		node.Entries[insertPosition] = entry
 		return false
@@ -332,7 +332,7 @@ func (tree *Tree[K, V]) insertIntoLeaf(node *Node[K, V], entry *Entry[K, V]) (in
 }
 
 func (tree *Tree[K, V]) insertIntoInternal(node *Node[K, V], entry *Entry[K, V]) (inserted bool) {
-	insertPosition, found := tree.search(node, entry.Key)
+	insertPosition, found := tree.Search(node, entry.Key)
 	if found {
 		node.Entries[insertPosition] = entry
 		return false
@@ -368,7 +368,7 @@ func (tree *Tree[K, V]) splitNonRoot(node *Node[K, V]) {
 		setParent(right.Children, right)
 	}
 
-	insertPosition, _ := tree.search(parent, node.Entries[middle].Key)
+	insertPosition, _ := tree.Search(parent, node.Entries[middle].Key)
 
 	// Insert middle key into parent
 	parent.Entries = append(parent.Entries, nil)
@@ -447,7 +447,7 @@ func (tree *Tree[K, V]) right(node *Node[K, V]) *Node[K, V] {
 // key is any of keys in node (could even be deleted).
 func (tree *Tree[K, V]) leftSibling(node *Node[K, V], key K) (*Node[K, V], int) {
 	if node.Parent != nil {
-		index, _ := tree.search(node.Parent, key)
+		index, _ := tree.Search(node.Parent, key)
 		index--
 		if index >= 0 && index < len(node.Parent.Children) {
 			return node.Parent.Children[index], index
@@ -460,7 +460,7 @@ func (tree *Tree[K, V]) leftSibling(node *Node[K, V], key K) (*Node[K, V], int) 
 // key is any of keys in node (could even be deleted).
 func (tree *Tree[K, V]) rightSibling(node *Node[K, V], key K) (*Node[K, V], int) {
 	if node.Parent != nil {
-		index, _ := tree.search(node.Parent, key)
+		index, _ := tree.Search(node.Parent, key)
 		index++
 		if index < len(node.Parent.Children) {
 			return node.Parent.Children[index], index

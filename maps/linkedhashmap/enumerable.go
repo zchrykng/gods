@@ -4,7 +4,7 @@
 
 package linkedhashmap
 
-import "github.com/emirpasic/gods/v2/containers"
+import "github.com/zchrykng/gods/containers"
 
 // Assert Enumerable implementation
 var _ containers.EnumerableWithKey[string, int] = (*Map[string, int])(nil)

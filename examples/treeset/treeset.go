@@ -4,7 +4,7 @@
 
 package main
 
-import "github.com/emirpasic/gods/v2/sets/treeset"
+import "github.com/zchrykng/gods/sets/treeset"
 
 // TreeSetExample to demonstrate basic usage of TreeSet
 func main() {

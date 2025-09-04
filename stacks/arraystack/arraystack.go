@@ -13,8 +13,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/lists/arraylist"
-	"github.com/emirpasic/gods/v2/stacks"
+	"github.com/zchrykng/gods/lists/arraylist"
+	"github.com/zchrykng/gods/stacks"
 )
 
 // Assert Stack implementation

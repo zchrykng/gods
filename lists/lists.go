@@ -10,8 +10,8 @@
 package lists
 
 import (
-	"github.com/emirpasic/gods/v2/containers"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/containers"
+	"github.com/zchrykng/gods/utils"
 )
 
 // List interface that all lists implement

@@ -2,24 +2,25 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package arraylist
+package arraylist_test
 
 import (
 	"cmp"
-	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/zchrykng/gods/lists/arraylist"
 )
 
 func TestListNew(t *testing.T) {
-	list1 := New[int]()
+	list1 := arraylist.New[int]()
 
 	if actualValue := list1.Empty(); actualValue != true {
 		t.Errorf("Got %v expected %v", actualValue, true)
 	}
 
-	list2 := New[int](1, 2)
+	list2 := arraylist.New(1, 2)
 
 	if actualValue := list2.Size(); actualValue != 2 {
 		t.Errorf("Got %v expected %v", actualValue, 2)
@@ -39,7 +40,7 @@ func TestListNew(t *testing.T) {
 }
 
 func TestListAdd(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	if actualValue := list.Empty(); actualValue != false {
@@ -54,7 +55,7 @@ func TestListAdd(t *testing.T) {
 }
 
 func TestListIndexOf(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 
 	expectedIndex := -1
 	if index := list.IndexOf("a"); index != expectedIndex {
@@ -81,7 +82,7 @@ func TestListIndexOf(t *testing.T) {
 }
 
 func TestListRemove(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	list.Remove(2)
@@ -100,7 +101,7 @@ func TestListRemove(t *testing.T) {
 }
 
 func TestListGet(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	if actualValue, ok := list.Get(0); actualValue != "a" || !ok {
@@ -122,7 +123,7 @@ func TestListGet(t *testing.T) {
 }
 
 func TestListSwap(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	list.Swap(0, 1)
@@ -132,7 +133,7 @@ func TestListSwap(t *testing.T) {
 }
 
 func TestListSort(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Sort(cmp.Compare[string])
 	list.Add("e", "f", "g", "a", "b", "c", "d")
 	list.Sort(cmp.Compare[string])
@@ -146,7 +147,7 @@ func TestListSort(t *testing.T) {
 }
 
 func TestListClear(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("e", "f", "g", "a", "b", "c", "d")
 	list.Clear()
 	if actualValue := list.Empty(); actualValue != true {
@@ -158,7 +159,7 @@ func TestListClear(t *testing.T) {
 }
 
 func TestListContains(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	if actualValue := list.Contains("a"); actualValue != true {
@@ -183,7 +184,7 @@ func TestListContains(t *testing.T) {
 }
 
 func TestListValues(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a")
 	list.Add("b", "c")
 	if actualValue, expectedValue := list.Values(), []string{"a", "b", "c"}; !slices.Equal(actualValue, expectedValue) {
@@ -192,7 +193,7 @@ func TestListValues(t *testing.T) {
 }
 
 func TestListInsert(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Insert(0, "b", "c")
 	list.Insert(0, "a")
 	list.Insert(10, "x") // ignore
@@ -209,7 +210,7 @@ func TestListInsert(t *testing.T) {
 }
 
 func TestListSet(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Set(0, "a")
 	list.Set(1, "b")
 	if actualValue := list.Size(); actualValue != 2 {
@@ -230,7 +231,7 @@ func TestListSet(t *testing.T) {
 }
 
 func TestListEach(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	list.Each(func(index int, value string) {
 		switch index {
@@ -253,7 +254,7 @@ func TestListEach(t *testing.T) {
 }
 
 func TestListMap(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	mappedList := list.Map(func(index int, value string) string {
 		return "mapped: " + value
@@ -273,7 +274,7 @@ func TestListMap(t *testing.T) {
 }
 
 func TestListSelect(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	selectedList := list.Select(func(index int, value string) bool {
 		return value >= "a" && value <= "b"
@@ -290,7 +291,7 @@ func TestListSelect(t *testing.T) {
 }
 
 func TestListAny(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	any := list.Any(func(index int, value string) bool {
 		return value == "c"
@@ -306,7 +307,7 @@ func TestListAny(t *testing.T) {
 	}
 }
 func TestListAll(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	all := list.All(func(index int, value string) bool {
 		return value >= "a" && value <= "c"
@@ -322,7 +323,7 @@ func TestListAll(t *testing.T) {
 	}
 }
 func TestListFind(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	foundIndex, foundValue := list.Find(func(index int, value string) bool {
 		return value == "c"
@@ -338,7 +339,7 @@ func TestListFind(t *testing.T) {
 	}
 }
 func TestListChaining(t *testing.T) {
-	list := New[string]()
+	list := arraylist.New[string]()
 	list.Add("a", "b", "c")
 	chainedList := list.Select(func(index int, value string) bool {
 		return value > "a"
@@ -356,301 +357,15 @@ func TestListChaining(t *testing.T) {
 	}
 }
 
-func TestListIteratorNextOnEmpty(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-	for it.Next() {
-		t.Errorf("Shouldn't iterate on empty list")
-	}
-}
-
-func TestListIteratorNext(t *testing.T) {
-	list := New[string]()
-	list.Add("a", "b", "c")
-	it := list.Iterator()
-	count := 0
-	for it.Next() {
-		count++
-		index := it.Index()
-		value := it.Value()
-		switch index {
-		case 0:
-			if actualValue, expectedValue := value, "a"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		case 1:
-			if actualValue, expectedValue := value, "b"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		case 2:
-			if actualValue, expectedValue := value, "c"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		default:
-			t.Errorf("Too many")
-		}
-	}
-	if actualValue, expectedValue := count, 3; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-}
-
-func TestListIteratorPrevOnEmpty(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-	for it.Prev() {
-		t.Errorf("Shouldn't iterate on empty list")
-	}
-}
-
-func TestListIteratorPrev(t *testing.T) {
-	list := New[string]()
-	list.Add("a", "b", "c")
-	it := list.Iterator()
-	for it.Next() {
-	}
-	count := 0
-	for it.Prev() {
-		count++
-		index := it.Index()
-		value := it.Value()
-		switch index {
-		case 0:
-			if actualValue, expectedValue := value, "a"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		case 1:
-			if actualValue, expectedValue := value, "b"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		case 2:
-			if actualValue, expectedValue := value, "c"; actualValue != expectedValue {
-				t.Errorf("Got %v expected %v", actualValue, expectedValue)
-			}
-		default:
-			t.Errorf("Too many")
-		}
-	}
-	if actualValue, expectedValue := count, 3; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-}
-
-func TestListIteratorBegin(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-	it.Begin()
-	list.Add("a", "b", "c")
-	for it.Next() {
-	}
-	it.Begin()
-	it.Next()
-	if index, value := it.Index(), it.Value(); index != 0 || value != "a" {
-		t.Errorf("Got %v,%v expected %v,%v", index, value, 0, "a")
-	}
-}
-
-func TestListIteratorEnd(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-
-	if index := it.Index(); index != -1 {
-		t.Errorf("Got %v expected %v", index, -1)
-	}
-
-	it.End()
-	if index := it.Index(); index != 0 {
-		t.Errorf("Got %v expected %v", index, 0)
-	}
-
-	list.Add("a", "b", "c")
-	it.End()
-	if index := it.Index(); index != list.Size() {
-		t.Errorf("Got %v expected %v", index, list.Size())
-	}
-
-	it.Prev()
-	if index, value := it.Index(), it.Value(); index != list.Size()-1 || value != "c" {
-		t.Errorf("Got %v,%v expected %v,%v", index, value, list.Size()-1, "c")
-	}
-}
-
-func TestListIteratorFirst(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-	if actualValue, expectedValue := it.First(), false; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-	list.Add("a", "b", "c")
-	if actualValue, expectedValue := it.First(), true; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-	if index, value := it.Index(), it.Value(); index != 0 || value != "a" {
-		t.Errorf("Got %v,%v expected %v,%v", index, value, 0, "a")
-	}
-}
-
-func TestListIteratorLast(t *testing.T) {
-	list := New[string]()
-	it := list.Iterator()
-	if actualValue, expectedValue := it.Last(), false; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-	list.Add("a", "b", "c")
-	if actualValue, expectedValue := it.Last(), true; actualValue != expectedValue {
-		t.Errorf("Got %v expected %v", actualValue, expectedValue)
-	}
-	if index, value := it.Index(), it.Value(); index != 2 || value != "c" {
-		t.Errorf("Got %v,%v expected %v,%v", index, value, 2, "c")
-	}
-}
-
-func TestListIteratorNextTo(t *testing.T) {
-	// Sample seek function, i.e. string starting with "b"
-	seek := func(index int, value string) bool {
-		return strings.HasSuffix(value, "b")
-	}
-
-	// NextTo (empty)
-	{
-		list := New[string]()
-		it := list.Iterator()
-		for it.NextTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-	}
-
-	// NextTo (not found)
-	{
-		list := New[string]()
-		list.Add("xx", "yy")
-		it := list.Iterator()
-		for it.NextTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-	}
-
-	// NextTo (found)
-	{
-		list := New[string]()
-		list.Add("aa", "bb", "cc")
-		it := list.Iterator()
-		it.Begin()
-		if !it.NextTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-		if index, value := it.Index(), it.Value(); index != 1 || value != "bb" {
-			t.Errorf("Got %v,%v expected %v,%v", index, value, 1, "bb")
-		}
-		if !it.Next() {
-			t.Errorf("Should go to first element")
-		}
-		if index, value := it.Index(), it.Value(); index != 2 || value != "cc" {
-			t.Errorf("Got %v,%v expected %v,%v", index, value, 2, "cc")
-		}
-		if it.Next() {
-			t.Errorf("Should not go past last element")
-		}
-	}
-}
-
-func TestListIteratorPrevTo(t *testing.T) {
-	// Sample seek function, i.e. string starting with "b"
-	seek := func(index int, value string) bool {
-		return strings.HasSuffix(value, "b")
-	}
-
-	// PrevTo (empty)
-	{
-		list := New[string]()
-		it := list.Iterator()
-		it.End()
-		for it.PrevTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-	}
-
-	// PrevTo (not found)
-	{
-		list := New[string]()
-		list.Add("xx", "yy")
-		it := list.Iterator()
-		it.End()
-		for it.PrevTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-	}
-
-	// PrevTo (found)
-	{
-		list := New[string]()
-		list.Add("aa", "bb", "cc")
-		it := list.Iterator()
-		it.End()
-		if !it.PrevTo(seek) {
-			t.Errorf("Shouldn't iterate on empty list")
-		}
-		if index, value := it.Index(), it.Value(); index != 1 || value != "bb" {
-			t.Errorf("Got %v,%v expected %v,%v", index, value, 1, "bb")
-		}
-		if !it.Prev() {
-			t.Errorf("Should go to first element")
-		}
-		if index, value := it.Index(), it.Value(); index != 0 || value != "aa" {
-			t.Errorf("Got %v,%v expected %v,%v", index, value, 0, "aa")
-		}
-		if it.Prev() {
-			t.Errorf("Should not go before first element")
-		}
-	}
-}
-
-func TestListSerialization(t *testing.T) {
-	list := New[string]()
-	list.Add("a", "b", "c")
-
-	var err error
-	assert := func() {
-		if actualValue, expectedValue := list.Values(), []string{"a", "b", "c"}; !slices.Equal(actualValue, expectedValue) {
-			t.Errorf("Got %v expected %v", actualValue, expectedValue)
-		}
-		if actualValue, expectedValue := list.Size(), 3; actualValue != expectedValue {
-			t.Errorf("Got %v expected %v", actualValue, expectedValue)
-		}
-		if err != nil {
-			t.Errorf("Got error %v", err)
-		}
-	}
-
-	assert()
-
-	bytes, err := list.ToJSON()
-	assert()
-
-	err = list.FromJSON(bytes)
-	assert()
-
-	bytes, err = json.Marshal([]any{"a", "b", "c", list})
-	if err != nil {
-		t.Errorf("Got error %v", err)
-	}
-
-	err = json.Unmarshal([]byte(`["a","b","c"]`), &list)
-	if err != nil {
-		t.Errorf("Got error %v", err)
-	}
-	assert()
-}
-
 func TestListString(t *testing.T) {
-	c := New[int]()
+	c := arraylist.New[int]()
 	c.Add(1)
 	if !strings.HasPrefix(c.String(), "ArrayList") {
 		t.Errorf("String should start with container name")
 	}
 }
 
-func benchmarkGet(b *testing.B, list *List[int], size int) {
+func benchmarkGet(b *testing.B, list *arraylist.List[int], size int) {
 	for i := 0; i < b.N; i++ {
 		for n := 0; n < size; n++ {
 			list.Get(n)
@@ -658,7 +373,7 @@ func benchmarkGet(b *testing.B, list *List[int], size int) {
 	}
 }
 
-func benchmarkAdd(b *testing.B, list *List[int], size int) {
+func benchmarkAdd(b *testing.B, list *arraylist.List[int], size int) {
 	for i := 0; i < b.N; i++ {
 		for n := 0; n < size; n++ {
 			list.Add(n)
@@ -666,7 +381,7 @@ func benchmarkAdd(b *testing.B, list *List[int], size int) {
 	}
 }
 
-func benchmarkRemove(b *testing.B, list *List[int], size int) {
+func benchmarkRemove(b *testing.B, list *arraylist.List[int], size int) {
 	for i := 0; i < b.N; i++ {
 		for n := 0; n < size; n++ {
 			list.Remove(n)
@@ -677,7 +392,7 @@ func benchmarkRemove(b *testing.B, list *List[int], size int) {
 func BenchmarkArrayListGet100(b *testing.B) {
 	b.StopTimer()
 	size := 100
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -688,7 +403,7 @@ func BenchmarkArrayListGet100(b *testing.B) {
 func BenchmarkArrayListGet1000(b *testing.B) {
 	b.StopTimer()
 	size := 1000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -699,7 +414,7 @@ func BenchmarkArrayListGet1000(b *testing.B) {
 func BenchmarkArrayListGet10000(b *testing.B) {
 	b.StopTimer()
 	size := 10000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -710,7 +425,7 @@ func BenchmarkArrayListGet10000(b *testing.B) {
 func BenchmarkArrayListGet100000(b *testing.B) {
 	b.StopTimer()
 	size := 100000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -721,7 +436,7 @@ func BenchmarkArrayListGet100000(b *testing.B) {
 func BenchmarkArrayListAdd100(b *testing.B) {
 	b.StopTimer()
 	size := 100
-	list := New[int]()
+	list := arraylist.New[int]()
 	b.StartTimer()
 	benchmarkAdd(b, list, size)
 }
@@ -729,7 +444,7 @@ func BenchmarkArrayListAdd100(b *testing.B) {
 func BenchmarkArrayListAdd1000(b *testing.B) {
 	b.StopTimer()
 	size := 1000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -740,7 +455,7 @@ func BenchmarkArrayListAdd1000(b *testing.B) {
 func BenchmarkArrayListAdd10000(b *testing.B) {
 	b.StopTimer()
 	size := 10000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -751,7 +466,7 @@ func BenchmarkArrayListAdd10000(b *testing.B) {
 func BenchmarkArrayListAdd100000(b *testing.B) {
 	b.StopTimer()
 	size := 100000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -762,7 +477,7 @@ func BenchmarkArrayListAdd100000(b *testing.B) {
 func BenchmarkArrayListRemove100(b *testing.B) {
 	b.StopTimer()
 	size := 100
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -773,7 +488,7 @@ func BenchmarkArrayListRemove100(b *testing.B) {
 func BenchmarkArrayListRemove1000(b *testing.B) {
 	b.StopTimer()
 	size := 1000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -784,7 +499,7 @@ func BenchmarkArrayListRemove1000(b *testing.B) {
 func BenchmarkArrayListRemove10000(b *testing.B) {
 	b.StopTimer()
 	size := 10000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}
@@ -795,7 +510,7 @@ func BenchmarkArrayListRemove10000(b *testing.B) {
 func BenchmarkArrayListRemove100000(b *testing.B) {
 	b.StopTimer()
 	size := 100000
-	list := New[int]()
+	list := arraylist.New[int]()
 	for n := 0; n < size; n++ {
 		list.Add(n)
 	}

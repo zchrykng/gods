@@ -14,7 +14,7 @@ package hashmap
 import (
 	"fmt"
 
-	"github.com/emirpasic/gods/v2/maps"
+	"github.com/zchrykng/gods/maps"
 )
 
 // Assert Map implementation

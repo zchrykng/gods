@@ -7,7 +7,7 @@ package main
 import (
 	"fmt"
 
-	rbt "github.com/emirpasic/gods/v2/trees/redblacktree"
+	rbt "github.com/zchrykng/gods/trees/redblacktree"
 )
 
 // RedBlackTreeExample to demonstrate basic usage of RedBlackTree

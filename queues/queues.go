@@ -10,7 +10,7 @@
 // Reference: https://en.wikipedia.org/wiki/Queue_(abstract_data_type)
 package queues
 
-import "github.com/emirpasic/gods/v2/containers"
+import "github.com/zchrykng/gods/containers"
 
 // Queue interface that all queues implement
 type Queue[T comparable] interface {
@@ -22,6 +22,6 @@ type Queue[T comparable] interface {
 	// Empty() bool
 	// Size() int
 	// Clear()
-	// Values() []interface{}
+	// Values() []T
 	// String() string
 }

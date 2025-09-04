@@ -5,8 +5,8 @@
 package treebidimap
 
 import (
-	"github.com/emirpasic/gods/v2/containers"
-	rbt "github.com/emirpasic/gods/v2/trees/redblacktree"
+	"github.com/zchrykng/gods/containers"
+	rbt "github.com/zchrykng/gods/trees/redblacktree"
 )
 
 // Assert Iterator implementation

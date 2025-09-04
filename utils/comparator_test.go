@@ -2,27 +2,32 @@
 // Use of this source code is governed by a BSD-style
 // license that can be found in the LICENSE file.
 
-package utils
+package utils_test
 
 import (
 	"testing"
 	"time"
+
+	"github.com/zchrykng/gods/utils"
 )
 
 func TestTimeComparator(t *testing.T) {
 
 	now := time.Now()
 
-	// i1,i2,expected
-	tests := [][]interface{}{
+	tests := []struct {
+		a        time.Time
+		b        time.Time
+		expected int
+	}{
 		{now, now, 0},
 		{now.Add(24 * 7 * 2 * time.Hour), now, 1},
 		{now, now.Add(24 * 7 * 2 * time.Hour), -1},
 	}
 
 	for _, test := range tests {
-		actual := TimeComparator(test[0].(time.Time), test[1].(time.Time))
-		expected := test[2]
+		actual := utils.TimeComparator(test.a, test.b)
+		expected := test.expected
 		if actual != expected {
 			t.Errorf("Got %v expected %v", actual, expected)
 		}

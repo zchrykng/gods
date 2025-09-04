@@ -16,9 +16,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/lists/arraylist"
-	"github.com/emirpasic/gods/v2/trees"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/lists/arraylist"
+	"github.com/zchrykng/gods/trees"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert Tree implementation

@@ -14,8 +14,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/lists"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/lists"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert List implementation
@@ -78,8 +78,7 @@ func (list *List[T]) Prepend(values ...T) {
 // Get returns the element at index.
 // Second return parameter is true if index is within bounds of the array and array is not empty, otherwise false.
 func (list *List[T]) Get(index int) (T, bool) {
-
-	if !list.withinRange(index) {
+	if !list.withinRange(index) || list.first == nil {
 		var t T
 		return t, false
 	}
@@ -153,7 +152,7 @@ func (list *List[T]) Contains(values ...T) bool {
 
 // Values returns all elements in the list.
 func (list *List[T]) Values() []T {
-	values := make([]T, list.size, list.size)
+	values := make([]T, list.size)
 	for e, element := 0, list.first; element != nil; e, element = e+1, element.next {
 		values[e] = element.value
 	}
@@ -165,9 +164,9 @@ func (list *List[T]) IndexOf(value T) int {
 	if list.size == 0 {
 		return -1
 	}
-	for index, element := range list.Values() {
-		if element == value {
-			return index
+	for e, element := 0, list.first; element != nil; e, element = e+1, element.next {
+		if element.value == value {
+			return e
 		}
 	}
 	return -1

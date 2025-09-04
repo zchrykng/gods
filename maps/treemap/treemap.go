@@ -16,9 +16,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/maps"
-	rbt "github.com/emirpasic/gods/v2/trees/redblacktree"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/maps"
+	rbt "github.com/zchrykng/gods/trees/redblacktree"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert Map implementation

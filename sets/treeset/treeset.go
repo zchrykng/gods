@@ -15,9 +15,9 @@ import (
 	"reflect"
 	"strings"
 
-	"github.com/emirpasic/gods/v2/sets"
-	rbt "github.com/emirpasic/gods/v2/trees/redblacktree"
-	"github.com/emirpasic/gods/v2/utils"
+	"github.com/zchrykng/gods/sets"
+	rbt "github.com/zchrykng/gods/trees/redblacktree"
+	"github.com/zchrykng/gods/utils"
 )
 
 // Assert Set implementation

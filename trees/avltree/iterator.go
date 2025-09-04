@@ -4,7 +4,7 @@
 
 package avltree
 
-import "github.com/emirpasic/gods/v2/containers"
+import "github.com/zchrykng/gods/containers"
 
 // Assert Iterator implementation
 var _ containers.ReverseIteratorWithKey[string, int] = (*Iterator[string, int])(nil)
@@ -25,6 +25,12 @@ const (
 // Iterator returns a stateful iterator whose elements are key/value pairs.
 func (tree *Tree[K, V]) Iterator() *Iterator[K, V] {
 	return &Iterator[K, V]{tree: tree, node: nil, position: begin}
+}
+
+// IteratorAt returns a stateful iterator whose elements are key/value pairs that is
+// initialised at a particular node.
+func (tree *Tree[K, V]) IteratorAt(node *Node[K, V]) *Iterator[K, V] {
+	return &Iterator[K, V]{tree: tree, node: node, position: between}
 }
 
 // Next moves the iterator to the next element and returns true if there was a next element in the container.
